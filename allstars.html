@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Types Comparison</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        /* Card styling for each star type */
+        .card-star {
+            border-radius: 10px;
+            background-color: #ff6f91;
+            color: white;
+            padding: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            margin-bottom: 15px;
+            height: 350px; /* Fixed height for consistency */
+            width: 250px;  /* Fixed width for consistency */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between; /* Ensures content is spaced properly */
+            align-items: center;
+            text-align: center;
+        }
+
+        .card-star h4 {
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .card-star img {
+            width: 150px; /* Increase image size */
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .card-text {
+            font-size: 0.9rem; /* Make text smaller */
+        }
+
+        .card-content {
+            font-size: 0.8rem;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">Comparison of Different Types of Stars</h2>
+    <div class="row justify-content-center">
+        <!-- Red Dwarfs Card -->
+        <div class="col-lg-3 col-md-6 col-sm-6 d-flex justify-content-center">
+            <div class="card-star">
+                <img src="images/star/reddwarf.png" alt="Red Dwarf Image"> <!-- Replace with actual image -->
+                <h4>Red Dwarfs</h4>
+                <p class="card-text">Small | Cool | Red</p>
+                <p class="card-content">Long lifespan, dim light, possible habitable planets.</p>
+            </div>
+        </div>
+        
+        <!-- Yellow Dwarfs Card -->
+        <div class="col-lg-3 col-md-6 col-sm-6 d-flex justify-content-center">
+            <div class="card-star">
+                <img src="images/star/yellowdwarf.png" alt="Yellow Dwarf Image"> <!-- Replace with actual image -->
+                <h4>Yellow Dwarfs</h4>
+                <p class="card-text">Medium | Warm | Yellow-white</p>
+                <p class="card-content">Our Sun is a yellow dwarf, supports life, stable.</p>
+            </div>
+        </div>
+        
+        <!-- Blue Giants Card -->
+        <div class="col-lg-3 col-md-6 col-sm-6 d-flex justify-content-center">
+            <div class="card-star">
+                <img src="images/star/bluegiant.png" alt="Blue Giant Image"> <!-- Replace with actual image -->
+                <h4>Blue Giants</h4>
+                <p class="card-text">Massive | Very Hot | Blue</p>
+                <p class="card-content">Extremely luminous, short lifespan, ends in supernovae.</p>
+            </div>
+        </div>
+        
+        <!-- Red Giants Card -->
+        <div class="col-lg-3 col-md-6 col-sm-6 d-flex justify-content-center">
+            <div class="card-star">
+                <img src="images/star/redgiant.png" alt="Red Giant Image"> <!-- Replace with actual image -->
+                <h4>Red Giants</h4>
+                <p class="card-text">Large | Cool | Red-orange</p>
+                <p class="card-content">Final stage of stellar evolution, expands in size.</p>
+            </div>
+        </div>
+        
+        <!-- White Dwarfs Card -->
+        <div class="col-lg-3 col-md-6 col-sm-6 d-flex justify-content-center">
+            <div class="card-star">
+                <img src="images/star/whitedwarf.png" alt="White Dwarf Image"> <!-- Replace with actual image -->
+                <h4>White Dwarfs</h4>
+                <p class="card-text">Small | Hot initially | White/Blue</p>
+                <p class="card-content">Remnants of Sun-like stars, cools down over time.</p>
+            </div>
+        </div>
+
+        <!-- Supernovae Card -->
+        <div class="col-lg-3 col-md-6 col-sm-6 d-flex justify-content-center">
+            <div class="card-star">
+                <img src="images/star/supernova.png" alt="Supernova Image"> <!-- Replace with actual image -->
+                <h4>Supernovae</h4>
+                <p class="card-text">Explosive | Bright | Varies</p>
+                <p class="card-content">A stellar explosion, extremely bright, creates heavy elements.</p>
+            </div>
+        </div>
+        
+        <!-- Neutron Stars Card -->
+        <div class="col-lg-3 col-md-6 col-sm-6 d-flex justify-content-center">
+            <div class="card-star">
+                <img src="images/star/neutronstar.png" alt="Neutron Star Image"> <!-- Replace with actual image -->
+                <h4>Neutron Stars</h4>
+                <p class="card-text">Dense | Hot | Neutron</p>
+                <p class="card-content">Remnants of supernovae, incredibly dense, has strong magnetic fields.</p>
+            </div>
+        </div>
+        
+        <!-- Black Holes Card -->
+        <div class="col-lg-3 col-md-6 col-sm-6 d-flex justify-content-center">
+            <div class="card-star">
+                <img src="images/star/blackhole.png" alt="Black Hole Image"> <!-- Replace with actual image -->
+                <h4>Black Holes</h4>
+                <p class="card-text">Invisible | Dense | Varies</p>
+                <p class="card-content">Region of space with gravity so strong that nothing can escape.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3">
+    <p>&copy; 2024 Your Website. All rights reserved.</p>
+</footer>
+
+<!-- Bootstrap JS and dependencies -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

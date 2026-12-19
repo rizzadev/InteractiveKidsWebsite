@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore the Planets</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Add Google Fonts for pixelated style -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* General reset */
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Press Start 2P', cursive; /* Apply pixelated font */
+            overflow: hidden;
+            background-color: black;
+            color: white;
+            user-select: none;
+        }
+
+        /* Space background with stars */
+        .space-background {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background: url('images/space.jpg') no-repeat center center;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Slider styling */
+        .slider {
+            width: 100%;
+            margin-bottom: 300px;
+            height: var(--height);
+            overflow: hidden;
+            mask-image: linear-gradient(
+                to right,
+                transparent,
+                #000 10% 90%,
+                transparent
+            );
+        }
+
+        .slider .list {
+            display: flex;
+            width: 100%;
+            min-width: calc(var(--width) * var(--quantity));
+            position: relative;
+        }
+
+        .slider .list .item {
+            width: calc(var(--width) - 80px); 
+            height: var(--height);
+            position: absolute;
+            margin: 0 10px;
+            left: 100%;
+            animation: autoRun 10s linear infinite;
+            animation-delay: calc( (10s / var(--quantity)) * (var(--position) - 1) - 10s) !important;
+        }
+
+        .slider .list .item img {
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        #pluto img {
+            width: 150%; 
+            height: 100%; 
+        }
+        #saturn img {
+            width: 200%; 
+            height: 120%;
+        }
+
+        #jupiter img {
+            margin-left: 200px;
+            width: 120%; 
+            height: 100%; 
+        }
+
+        @keyframes autoRun {
+            from {
+                left: 100%;
+            }
+            to {
+                left: calc(var(--width) * -1);
+            }
+        }
+
+        .slider:hover .item {
+            animation-play-state: paused !important;
+            filter: grayscale(1);
+        }
+
+        .slider .item:hover {
+            filter: grayscale(0);
+        }
+
+        /* Hammie Gif */
+        #hammie {
+            position: fixed;
+            bottom: 10px;
+            left: 100px;
+            width: 450px; /* Increased size */
+            height: 300px;
+            z-index: 999;
+        }
+
+        /* Dialog box for planet info */
+        #planet-info {
+            position: fixed;
+            bottom: 20px;
+            left: 500px;
+            background: url('images/dialog.png') no-repeat;
+            background-size: contain;
+            width: 90vw; 
+            height: 100px; 
+            padding: 90px; 
+            border-radius: 10px;
+            display: none;
+            max-width: 1400px;
+        }
+
+        #planet-info h1 {
+            margin-top: -40px;
+            font-size: 1.8em; 
+            color: rgb(165, 76, 76);
+            line-height: 1; 
+        }
+
+        #planet-info p {
+            margin: 10px 0 0;
+            font-size: 1.1em; 
+            color: lightcoral;
+            max-width: 950px; 
+            max-height: 100px;
+            line-height: 1.8; 
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Space Background -->
+    <div class="space-background">
+
+        <!-- Planets Slider -->
+        <div class="slider" style="--width: 300px; --height: 300px; --quantity: 9;">
+            <div class="list">
+                <div class="item" style="--position: 1">
+                    <div class="planet" id="pluto" onclick="showInfo('pluto')">
+                        <img src="images/pluto.png" alt="Pluto">
+                    </div>
+                </div>
+                <div class="item" style="--position: 2">
+                    <div class="planet" id="mercury" onclick="showInfo('mercury')">
+                        <img src="images/mercury.png" alt="Mercury">
+                    </div>
+                </div>
+                <div class="item" style="--position: 3">
+                    <div class="planet" id="mars" onclick="showInfo('mars')">
+                        <img src="images/mars.png" alt="Mars">
+                    </div>
+                </div>
+                <div class="item" style="--position: 4">
+                    <div class="planet" id="venus" onclick="showInfo('venus')">
+                        <img src="images/venus.png" alt="Venus">
+                    </div>
+                </div>
+                <div class="item" style="--position: 5">
+                    <div class="planet" id="earth" onclick="showInfo('earth')">
+                        <img src="images/earth.png" alt="Earth">
+                    </div>
+                </div>
+                <div class="item" style="--position: 6">
+                    <div class="planet" id="neptune" onclick="showInfo('neptune')">
+                        <img src="images/neptune.png" alt="Neptune">
+                    </div>
+                </div>
+                <div class="item" style="--position: 7">
+                    <div class="planet" id="uranus" onclick="showInfo('uranus')">
+                        <img src="images/uranus.png" alt="Uranus">
+                    </div>
+                </div>
+                <div class="item" style="--position: 8">
+                    <div class="planet" id="saturn" onclick="showInfo('saturn')">
+                        <img src="images/saturn.png" alt="Saturn">
+                    </div>
+                </div>
+                <div class="item" style="--position: 9">
+                    <div class="planet" id="jupiter" onclick="showInfo('jupiter')">
+                        <img src="images/jupiter.png" alt="Jupiter">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Hammie Gif -->
+    <img id="hammie" src="images/hammie.gif" alt="Hammie">
+
+    <!-- Planet Information Dialog -->
+    <div id="planet-info">
+        <h1 id="planet-name">Planet Name</h1>
+        <p id="planet-description">Click on a planet to learn more about it!</p>
+    </div>
+
+    <script>
+        const planetsInfo = {
+            mercury: {
+                name: 'Mercury',
+                descriptions: [
+                    'Mercury is the smallest planet in our solar system and closest to the Sun. It has a rocky surface, heavily cratered due to collisions with meteors and comets. Despite its proximity to the Sun, Mercury can have extreme temperature swings. ',
+                    'Mercury has almost no atmosphere to retain heat, resulting in rapid and dramatic temperature shifts between day and night. The planet’s surface resembles Earth’s moon, with long, high cliffs stretching hundreds of miles formed as Mercury’s core cooled. ',
+                    'Mercury completes one orbit around the Sun in just 88 Earth days, making it the fastest planet in the solar system. Despite its small size, it has a large iron core that generates a magnetic field, although it is only about 1% as strong as Earth’s.'
+                ],
+                audio: ['audio/mercury1.mp3', 'audio/mercury2.mp3', 'audio/mercury3.mp3']
+            },
+            venus: {
+                name: 'Venus',
+                descriptions: [
+                    'Venus is the second planet from the Sun and the hottest planet in the solar system. Its thick, toxic atmosphere traps heat in a runaway greenhouse effect, resulting in surface temperatures hot enough to melt lead.',
+                    'The atmosphere of Venus is composed mostly of carbon dioxide, with clouds of sulfuric acid, making it extremely hostile to life as we know it. Its surface is obscured by these thick clouds, which reflect much of the sunlight. ',
+                    'Venus rotates in the opposite direction to most planets, meaning it has retrograde rotation. A day on Venus lasts longer than a year, as it takes 243 Earth days to complete one rotation, while it orbits the Sun in 225 Earth days.'
+                ],
+                audio: ['audio/venus1.mp3', 'audio/venus2.mp3', 'audio/venus3.mp3']
+            },      
+            earth: {
+                name: 'Earth',
+                descriptions: [
+                    'Earth is the third planet from the Sun and the only known planet to support life. It has a rich diversity of ecosystems, including forests, oceans, deserts, and polar ice caps, which provide habitats for millions of species',
+                    'Earth’s surface is constantly changing due to tectonic activity, weathering, and erosion. The planet’s crust is divided into large tectonic plates that float on the molten mantle, causing earthquakes, volcanic eruptions, and the formation of mountain. ',
+                    'The Earth has one natural satellite, the Moon, which influences ocean tides and stabilizes the planet’s axial tilt, helping to moderate the climate. The Moon is believed to have formed from debris resulting from a giant collision between Earth. '    
+                ],
+                audio: ['audio/earth1.mp3', 'audio/earth2.mp3', 'audio/earth3.mp3']
+            },
+            mars: {
+                name: 'Mars',
+                descriptions: [
+                    'Mars is the fourth planet from the Sun and is often called the Red Planet due to its reddish appearance caused by iron oxide (rust) on its surface. Mars has the largest volcano in the solar system, Olympus Mons.',
+                    'Mars has a thin atmosphere composed mainly of carbon dioxide, with traces of nitrogen and argon. This thin atmosphere means that liquid water cannot exist on the surface for long, but there is evidence of water ice at the poles and beneath the surface.',
+                    'Mars has two small moons, Phobos and Deimos, which are thought to be captured asteroids from the nearby asteroid belt. These moons are irregularly shaped and much smaller than Earth’s Moon.'
+                ],
+                audio: ['audio/mars1.mp3', 'audio/mars2.mp3', 'audio/mars3.mp3']
+            },
+            jupiter: {
+                name: 'Jupiter',
+                descriptions: [
+                    'Jupiter is the largest planet in our solar system and is known for its massive size and iconic Great Red Spot, a giant storm that has raged for at least 400 years. Jupiter is primarily composed of hydrogen and helium.',
+                    'Jupiter has a powerful magnetic field, which is about 20,000 times stronger than Earth’s. This magnetic field traps charged particles, creating intense radiation belts around the planet.',
+                    'Jupiter has 79 known moons, the largest of which is Ganymede, the biggest moon in the solar system. Ganymede is even larger than the planet Mercury and has its magnetic field.'
+                ],
+                audio: ['audio/jupiter1.mp3', 'audio/jupiter2.mp3', 'audio/jupiter3.mp3']
+            },
+            saturn: {
+                name: 'Saturn',
+                descriptions: [
+                    'Saturn is the second-largest planet in the solar system and is best known for its stunning ring system, which is composed of ice, rock, and dust particles that range in size from tiny grains to house-sized chunks.',
+                    'Saturn is the least dense planet in the solar system. If there were a body of water large enough, Saturn would float due to its low density.',
+                    'Saturn has over 80 moons, the largest of which is Titan. Titan is the only moon in the solar system with a dense atmosphere and surface lakes of liquid methane and ethane.'
+                ],
+                audio: ['audio/saturn1.mp3', 'audio/saturn2.mp3', 'audio/saturn3.mp3']
+            },
+            uranus: {
+                name: 'Uranus',
+                descriptions: [
+                    'Uranus is unique among the planets because it rotates on its side, likely due to a collision with a massive object early in its history. This unusual tilt causes extreme seasonal variations. ',
+                    'Uranus has a faint ring system, composed of dark particles that are difficult to see except in infrared light. The rings are much less prominent than those of Saturn.',
+                    'Uranus is the only planet in the solar system whose equator is nearly at a right angle to its orbit, causing its moons and rings to orbit vertically relative to the Sun.'
+                ],
+                audio: ['audio/uranus1.mp3', 'audio/uranus2.mp3', 'audio/uranus3.mp3']
+            },
+            neptune: {
+                name: 'Neptune',
+                descriptions: [
+                    'Neptune is the eighth and farthest known planet from the Sun. It is known for its deep blue color, which results from the absorption of red light by methane in its atmosphere. ',
+                    'Neptune’s atmosphere is made up of hydrogen, helium, and methane, with visible clouds of icy particles. The planet experiences large, dark storm systems similar to Jupiter’s Great Red Spot, although these storms tend to appear and disappear. ',
+                    'Neptune has 14 known moons, the largest of which is Triton. Triton is unique because it orbits the planet in the opposite direction of Neptune’s rotation, suggesting it was captured by Neptune’s gravity rather than forming in place.'
+                ],
+                audio: ['audio/neptune1.mp3', 'audio/neptune2.mp3', 'audio/neptune3.mp3']
+            },
+            pluto: {
+                name: 'Pluto',
+                descriptions: [
+                    'Pluto, once considered the ninth planet in our solar system, is now classified as a dwarf planet. Despite its demotion, Pluto remains a fascinating object of study.',
+                    'Pluto has five known moons, the largest of which is Charon. Charon is so large relative to Pluto that some scientists consider Pluto and Charon to be a binary system, with both bodies orbiting a common center of mass.',
+                    'Pluto’s surface is composed of nitrogen ice, with traces of methane and carbon monoxide. The dwarf planet has towering mountains made of water ice, which is as hard as rock at Pluto’s extremely low temperatures.'
+                ],
+                audio: ['audio/pluto1.mp3', 'audio/pluto2.mp3', 'audio/pluto3.mp3']
+            }
+        };
+
+        const clickCount = {};
+        let currentAudio = null; 
+
+            function showInfo(planetId) {
+        const infoBox = document.getElementById('planet-info');
+        const planetName = document.getElementById('planet-name');
+        const planetDescription = document.getElementById('planet-description');
+
+        const planet = planetsInfo[planetId];
+
+        // Initialize click count if it doesn't exist
+        if (!clickCount[planetId]) {
+            clickCount[planetId] = 0;
+        }
+
+        // Update the planet name and description
+        planetName.innerText = planet.name;
+        planetDescription.innerText = planet.descriptions[clickCount[planetId]];
+
+        // Prepare for the next audio index
+        const audioIndex = clickCount[planetId];
+
+        // Play the current audio
+        if (currentAudio) {
+            currentAudio.pause(); // Pause any currently playing audio
+            currentAudio.currentTime = 0; // Reset audio to the beginning
+        }
+
+        currentAudio = new Audio(planet.audio[audioIndex]);
+        currentAudio.play();
+
+        // Cycle through descriptions and update click count for the next click
+        clickCount[planetId] = (clickCount[planetId] + 1) % planet.descriptions.length;
+        
+        // Show the info box
+        infoBox.style.display = 'block';
+    }
+
+    </script>
+
+     <!-- Background Music -->
+ <audio autoplay loop id="bg-music">
+    <source src="audio/gateway.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+<script>
+    // Set the background music volume
+    document.getElementById('bg-music').volume = 0.3; // Set volume to 20%
+</script>
+
+</body>
+</html>

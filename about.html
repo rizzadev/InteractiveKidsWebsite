@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About | Planetarium Studify</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Style for full-screen background video */
+    .video-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1; /* Send video to the background */
+    }
+
+    /* Add overlay for better readability */
+    .content-overlay {
+      position: relative;
+      background-color: rgba(0, 0, 0, 0.6); /* Dark overlay */
+      color: white;
+      padding: 3rem;
+      border-radius: 10px;
+    }
+
+    /* Ensure body and container take up full height */
+    body, html {
+      height: 100%;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Video -->
+  <video autoplay muted loop id="bg-video" class="video-bg">
+    <source src="images/bg1.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Main Content -->
+  <div class="container h-100 d-flex justify-content-center align-items-center">
+    <div class="content-overlay text-center">
+        <h1 class="display-4 fw-bold">Welcome to <span style="color: pink;">Planetarium Studify</span>!</h1>
+
+
+      <p class="lead mt-4">
+        Where learning about the planets is fun and exciting! Designed especially for elementary school kids, our website is the perfect place for young explorers to dive into the wonders of our solar system. With interactive visuals and cool animations, kids can discover fascinating facts about each planet, from the scorching hot <strong>Mercury</strong> to the icy, distant <strong>Neptune</strong>.
+      </p>
+      <p class="lead">
+        Planetarium Studify offers a variety of engaging activities that make learning enjoyable—children can click on planets to hear interesting audio descriptions, watch fun videos, and explore the unique features of each planet in an easy-to-understand way.
+      </p>
+      <p class="lead">
+        We’ve crafted everything to be simple and engaging, ensuring kids can enjoy themselves while learning, whether at school or at home. Planetarium Studify is not just a learning platform, it’s an adventure through space where kids can have fun while expanding their knowledge about the universe.
+      </p>
+      <p class="lead">
+        Come explore the stars and planets with us! <span class="text-warning">🌟</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Footer (Optional) -->
+  <footer class="bg-light text-center py-3 mt-5">
+    <p class="mb-0">&copy; 2024 Planetarium Studify. All rights reserved.</p>
+  </footer>
+
+  <!-- Bootstrap JS (Optional) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

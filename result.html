@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Star Type Result</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Press Start 2P', cursive;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            color: white;
+            position: relative;
+            user-select: none;
+        }
+        video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            min-width: 100%; 
+            min-height: 100%;
+            z-index: -1;
+        }
+        h1 {
+            font-size: 1.3em;
+            text-shadow: 2px 2px #000;
+            z-index: 1;
+            margin-top: 3vb;
+        }
+        .result {
+            font-size: 1.2em;
+            margin-top: 20px;
+            z-index: 1;
+            text-align: center;
+            overflow: inherit;
+            padding: 0 20px;
+            max-width: 80%;
+            box-sizing: border-box;
+            word-wrap: break-word;
+        }
+
+        #description {
+            font-size: 0.8em; /* Smaller font size for the description */
+            line-height: 1.6; /* Adjust line spacing for readability */
+            text-align: center;
+        }
+        .star-image {
+            width: 300px; /* Adjust size as needed */
+            height: auto;
+            margin-top: 20px;
+        }
+        a {
+            text-decoration: none;
+            color: #00ff00;
+            font-size: 0.7em;
+            margin-top: 20px;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Background Video -->
+<video autoplay muted loop>
+    <source src="images/spacestar.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<h1>Your Star Type Result</h1>
+<div class="result" id="result"></div>
+<img id="star-image" class="star-image" alt="Star Image">
+<div id="description" class="result"></div>
+<a href="index.html">Return to Lobby</a>
+<a href="allstars.html">See all type of stars</a>
+
+<script>
+    // Star descriptions
+    const starDescriptions = {
+        "Red Dwarf": {
+            image: "images/star/reddwarf.png",
+            description: "You are a red dwarf star, embodying a gentle, nurturing spirit that quietly lights up the lives of those around you. Like a steadfast friend, you may appear small and unassuming, but your strength lies in your reliability and resilience. Your kindness radiates warmth, reminding others that true power doesn’t always come from being the loudest or brightest. Your patience reflects the way you approach challenges—methodically and steadily—never rushing but always progressing, ensuring that your impact is felt over the long term. Just as red dwarfs are the most common stars in the universe, you too have a way of making connections wherever you go. With lifespans stretching into the trillions of years, these stars symbolize endurance and stability. They may not be the center of attention, but they play a crucial role in their environments. Red dwarfs have a slow rate of nuclear fusion, allowing them to support planets that could potentially harbor life. Similarly, your nurturing nature creates an environment where others can thrive, proving that sometimes the quietest influences can have the most profound effects."
+        },
+        "Yellow Dwarf": {
+            image: "images/star/yellowdwarf.png",
+            description: "You are a yellow dwarf star, radiating warmth and vitality akin to our Sun. Your presence nurtures those around you, fostering growth and creating a stable environment that supports life. Like the bright yellow-white light of a yellow dwarf, you bring clarity and hope to those navigating through life’s uncertainties. Your ability to remain steadfast and reliable is a source of comfort, reminding others of the importance of consistency and dedication in relationships and pursuits. In a universe filled with diverse stars, you shine brightly with the promise of potential and life. Yellow dwarfs, with their medium size of around 0.8 to 1.2 solar masses, burn steadily at temperatures ranging from 5,300 to 6,000 K. Their lifecycle spans about 10 billion years, reflecting the long-term commitment you bring to your endeavors. Just as these stars support the delicate balance required for life to flourish on orbiting planets, your unwavering support encourages those around you to reach for their dreams, knowing they are anchored by your steadfast love and guidance."
+        },
+        "Blue Giant": {
+            image: "images/star/bluegiant.png",
+            description: "You are a blue giant star, radiating energy and passion that captivates everyone around you. Much like your vibrant hue, you possess a fiery spirit that draws people in, inspiring them with your intensity and zest for life. While your brilliance can outshine others, it also comes with a recognition that you burn brightly for a shorter time. You embrace every moment, living life to the fullest, knowing that each experience is fleeting yet beautiful. Blue giants are massive, ranging from 10 to over 100 solar masses, and they exist at the extremes of stellar life. With temperatures exceeding 30,000 K, they are incredibly luminous, but their rapid consumption of fuel means their lifespans are short-lived—only a few million to 100 million years. Just as these stars often end their lives in spectacular supernovae, you too leave an indelible mark on those you encounter, creating memories that resonate long after you’ve moved on. Your passion for life encourages others to embrace their own intensity, reminding them that while life may be short, its impact can be lasting."
+        },
+        "Red Giant": {
+            image: "images/star/redgiant.png",
+            description: "You are a red giant, embodying the wisdom and depth that come with age and experience. As you journey through life, your true essence expands, becoming richer and more nuanced, just like a red giant’s swelling size as it exhausts its hydrogen fuel. You nurture those around you with warmth and a wealth of stories, imparting lessons learned over the years. In this phase of your life, you might find yourself reflecting on your past, sharing insights, and inspiring others to grow, just as you have. Red giants are large stars, ranging from about 1 to 10 solar masses, with temperatures around 3,000 to 5,000 K that create a warm, red or orange glow. As they transition into this phase, they begin fusing heavier elements, symbolizing transformation and growth. Though their lifespans are relatively short—lasting only a few million years—these stars play a pivotal role in the cosmic cycle, enriching the universe with the elements necessary for new stars and planets. Similarly, your life experiences and lessons contribute to the growth and understanding of those around you, nurturing future generations and leaving a legacy that endures."
+        },
+        "White Dwarf": {
+            image: "images/star/whitedwarf.png",
+            description: "You are a white dwarf, a resilient survivor who has faced numerous challenges and emerged stronger. Though your outer brilliance may have faded over time, your core remains robust and enduring, quietly illuminating the path for those who follow you. Just like a white dwarf, you possess a quiet strength that resonates deeply with others. Your ability to reflect on your journey and share the lessons learned is a gift, helping others navigate their paths with greater clarity and purpose. White dwarfs are small but incredibly dense remnants of stars similar to the Sun. They start hot, often exceeding 100,000 K, but gradually cool over billions of years, shifting from a bright white or blue-white color to a dim black as they age. Despite their transition, they can persist for billions of years, much like the wisdom you accumulate over time. Your life experiences may have led you through trials, but like a white dwarf, you continue to shine—albeit in a different way—showing others that true brilliance comes from within. Your enduring legacy serves as a beacon of hope and resilience, inspiring those around you to appreciate the beauty of their own journeys."
+        }
+    };
+
+    // Get the star type from URL parameters
+    const params = new URLSearchParams(window.location.search);
+    const starType = params.get('starType');
+
+    // Display the star type, image, and description
+    document.getElementById('result').innerText = `Your star type is: ${starType}`;
+    if (starDescriptions[starType]) {
+        document.getElementById('star-image').src = starDescriptions[starType].image;
+        document.getElementById('description').innerText = starDescriptions[starType].description;
+    }
+</script>
+
+ <!-- Background Music -->
+ <audio autoplay loop id="bg-music">
+    <source src="audio/quizstars.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+</audio>
+
+<script>
+    // Set the background music volume
+    document.getElementById('bg-music').volume = 0.3; // Set volume to 20%
+</script>
+
+</body>
+</html>

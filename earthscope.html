@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Earth Scope</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<style>
+    :root {
+    --secondary : gold;
+    --text : #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: none;
+    font-family: sans-serif;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.container {
+    width: 100vw;
+    display: grid;
+    grid-template-columns: 1.8fr 1.2fr;
+    gap: 1rem;
+    padding: .5rem 1rem;
+    text-transform: capitalize;
+    z-index: 2; 
+    position: relative;
+}
+
+@media screen and (max-width: 990px) {
+    .container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.main-video, .video-playlist {
+    width: 100%;
+    height: 35rem;
+}
+
+.main-video .title {
+    margin-top: 1rem;
+}
+
+.video-playlist .title {
+    padding-left: 1rem;
+}
+
+.video-playlist > p {
+    padding: 1rem;
+    color: var(--secondary);
+}
+
+.video-playlist .videos {
+    height: 90%;
+    overflow-y: auto;
+}
+
+.video-playlist .videos::-webkit-scrollbar {
+    width: .4rem;
+    border-radius: .4rem;
+    background-color: #0005;
+}
+
+.video-playlist .videos::-webkit-scrollbar-thumb {
+    border-radius: .4rem;
+    background-color: #fff;
+}
+
+.video-playlist .videos .video {
+    position: relative;
+    width: 100%;
+    height: 4rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0 8rem;
+    margin-top: .1rem;
+    cursor: pointer;
+    border-radius: .5rem;
+}
+
+.video-playlist .videos .video:hover {
+    background-color: #0003;
+}
+
+.video-playlist .videos .video.active {
+    background-color: #0003;
+    color: var(--secondary);
+}
+
+.main-video video {
+    width: 100%;
+    border-radius: .5rem;
+}
+
+.video img {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.5rem;
+    height: 1.5rem;
+    filter: invert(100%);
+}
+
+.video-playlist .videos .video.active img {
+    filter: invert(100%) sepia(100%) saturate(2000%) hue-rotate(360deg);
+}
+
+.video p {
+   margin-left: 2.5rem;
+}
+
+.video h3 {
+    width: 23rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font: 100 1rem sans-serif;
+    padding: 0 .5rem;
+}
+
+/* Background video styling */
+.bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: 1;
+    filter: brightness(50%); 
+}
+</style>
+
+<body>
+    <!-- Background Video -->
+    <video class="bg-video" src="images/bg1.mp4" autoplay muted loop></video>
+
+    <main class="container">
+        <section class="main-video">
+            <video src="videos/Earth 101.mp4" controls autoplay muted></video>
+            <h3 class="title">Earth 101</h3>
+        </section>
+
+        <section class="video-playlist">
+            <h3 class="title">Earth Science Playlist</h3>
+            <p>10 lessons &nbsp; . &nbsp; 30m 48s</p>
+            <div class="videos">
+                <!-- Playlist items will be populated here by JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+<script>
+const main_video = document.querySelector('.main-video video');
+const main_video_title = document.querySelector('.main-video .title');
+const video_playlist = document.querySelector('.video-playlist .videos');
+
+let data = [
+    {
+        'id': 'a1',
+        'title': 'Earth 101',
+        'name': 'Earth 101.mp4',
+        'duration': '5:52',
+    },
+    {
+        'id': 'a2',
+        'title': 'Facts About Earth - Science for Kids',
+        'name': 'Facts About Earth _ Science for Kids.mp4',
+        'duration': '2:04',
+    },
+    {
+        'id': 'a3',
+        'title': 'Learn all about geology and rocks',
+        'name': 'Learn all about geology and rocks.mp4',
+        'duration': '8:48',
+    },
+    {
+        'id': 'a4',
+        'title': 'Our Sun - Science videos for kids',
+        'name': 'Our Sun _ Science videos for kids.mp4',
+        'duration': '2:30',
+    },
+    {
+        'id': 'a5',
+        'title': 'Learn all about plant parts and their functions',
+        'name': 'Learn all about plant parts and their functions.mp4',
+        'duration': '7:25',
+    },
+    {
+        'id': 'a6',
+        'title': 'Planets, Sun, Moon, Earth and Stars',
+        'name': 'Planets, Sun, Moon, Earth and Stars _ Solar System Super Song _ Fun Learning.mp4',
+        'duration': '15:11',
+    },
+    {
+        'id': 'a7',
+        'title': 'The Geosphere - Layers of the Earth - Science for Kids',
+        'name': 'The Geosphere - Layers of the Earth - Science for Kids.mp4',
+        'duration': '3:07',
+    },
+    {
+        'id': 'a8',
+        'title': 'The Ocean',
+        'name': 'The Ocean.mp4',
+        'duration': '5:04',
+    },
+    {
+        'id': 'a9',
+        'title': 'What are Fossils',
+        'name': 'What are Fossils.mp4',
+        'duration': '4:31',
+    },
+    {
+        'id': 'a10',
+        'title': 'What is weather, and how does it work',
+        'name': 'What is weather, and how does it work.mp4',
+        'duration': '8:48',
+    },
+];
+
+data.forEach((video, i) => {
+    let video_element = `
+        <div class="video" data-id="${video.id}">
+            <img src="images/play.svg" alt="">
+            <p>${i + 1 > 9 ? i + 1 : '0' + (i + 1)}. </p>
+            <h3 class="title">${video.title}</h3>
+            <p class="time">${video.duration}</p>
+        </div>
+    `;
+    video_playlist.innerHTML += video_element;
+});
+
+let videos = document.querySelectorAll('.video');
+videos[0].classList.add('active');
+videos[0].querySelector('img').src = 'images/pause.svg';
+
+videos.forEach(selected_video => {
+    selected_video.onclick = () => {
+        for (all_videos of videos) {
+            all_videos.classList.remove('active');
+            all_videos.querySelector('img').src = 'images/play.svg';
+        }
+
+        selected_video.classList.add('active');
+        selected_video.querySelector('img').src = 'images/pause.svg';
+
+        let match_video = data.find(video => video.id == selected_video.dataset.id);
+        main_video.src = 'videos/' + match_video.name;
+        main_video_title.innerHTML = match_video.title;
+    };
+});
+</script>
+
+</html>
